@@ -1,29 +1,30 @@
-
+import os
 from flask import Flask, request, jsonify, render_template
-from database import add_message
+
+if os.environ.get("DATABASE_URL"):
+    from database_postgres import add_message, create_table
+else:
+    from database import add_message
+    create_table = None
 
 app = Flask(__name__)
 
 
-# Home page
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# About page
 @app.route("/about")
 def about():
     return "This is my first Flask application at Renusoft."
 
 
-# Contact page
 @app.route("/contact")
 def contact():
     return "Contact page - My Flask application."
 
 
-# GET API
 @app.route("/api/student", methods=["GET"])
 def get_student():
     student = {
@@ -35,7 +36,6 @@ def get_student():
     return jsonify(student), 200
 
 
-# POST API
 @app.route("/api/message", methods=["POST"])
 def receive_message():
     data = request.get_json(silent=True)
@@ -49,10 +49,8 @@ def receive_message():
     }), 200
 
 
-# Contact form API with input validation
 @app.route("/api/contact", methods=["POST"])
 def submit_contact():
-
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
@@ -62,9 +60,7 @@ def submit_contact():
     message = data.get("message", "")
 
     if not isinstance(name, str) or not isinstance(message, str):
-        return jsonify({
-            "error": "Name and message must be text."
-        }), 400
+        return jsonify({"error": "Name and message must be text."}), 400
 
     name = name.strip()
     message = message.strip()
@@ -76,18 +72,13 @@ def submit_contact():
         return jsonify({"error": "Message is required."}), 400
 
     if len(name) > 50:
-        return jsonify({
-            "error": "Name must be 50 characters or fewer."
-        }), 400
+        return jsonify({"error": "Name must be 50 characters or fewer."}), 400
 
     if len(message) > 500:
-        return jsonify({
-            "error": "Message must be 500 characters or fewer."
-        }), 400
+        return jsonify({"error": "Message must be 500 characters or fewer."}), 400
 
     try:
         add_message(name, message, app.config.get("DATABASE"))
-
         return jsonify({
             "status": "success",
             "message": "Your message has been saved successfully."
@@ -95,11 +86,10 @@ def submit_contact():
 
     except Exception:
         app.logger.exception("Could not save contact message")
-
-        return jsonify({
-            "error": "Unable to save your message."
-        }), 500
+        return jsonify({"error": "Unable to save your message."}), 500
 
 
 if __name__ == "__main__":
+    if create_table:
+        create_table()
     app.run(host="0.0.0.0", port=5000, debug=False)
