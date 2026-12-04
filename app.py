@@ -75,10 +75,16 @@ def submit_contact():
         return jsonify({"error": "Name must be 50 characters or fewer."}), 400
 
     if len(message) > 500:
-        return jsonify({"error": "Message must be 500 characters or fewer."}), 400
+        return jsonify({
+            "error": "Message must be 500 characters or fewer."
+        }), 400
 
     try:
-        add_message(name, message, app.config.get("DATABASE"))
+        add_message(
+            name,
+            message,
+            app.config.get("DATABASE"),
+        )
         return jsonify({
             "status": "success",
             "message": "Your message has been saved successfully."
