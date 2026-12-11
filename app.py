@@ -40,12 +40,22 @@ def get_student():
 def receive_message():
     data = request.get_json(silent=True)
 
-    if not isinstance(data, dict) or not data.get("message"):
-        return jsonify({"error": "Message is required"}), 400
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request."}), 400
+
+    message = data.get("message")
+
+    if not isinstance(message, str):
+        return jsonify({"error": "Invalid request."}), 400
+
+    message = message.strip()
+
+    if not message or len(message) > 500:
+        return jsonify({"error": "Invalid request."}), 400
 
     return jsonify({
         "status": "success",
-        "received_message": data["message"]
+        "received_message": message
     }), 200
 
 

@@ -96,5 +96,28 @@ class ContactAPITestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
+    def test_valid_message(self):
+        response = self.client.post("/api/message", json={"message": "Hello"})
+        self.assertEqual(response.status_code, 200)
+
+    def test_message_rejects_number(self):
+        response = self.client.post("/api/message", json={"message": 123})
+        self.assertEqual(response.status_code, 400)
+
+    def test_message_rejects_empty_or_missing(self):
+        for payload in ({}, {"message": ""}, {"message": "   "}):
+            with self.subTest(payload=payload):
+                response = self.client.post("/api/message", json=payload)
+                self.assertEqual(response.status_code, 400)
+
+    def test_message_rejects_too_long(self):
+        response = self.client.post("/api/message", json={"message": "A" * 501})
+        self.assertEqual(response.status_code, 400)
+
+    def test_message_rejects_non_object(self):
+        response = self.client.post("/api/message", json=["Hello"])
+        self.assertEqual(response.status_code, 400)
+
+
 if __name__ == "__main__":
     unittest.main()
