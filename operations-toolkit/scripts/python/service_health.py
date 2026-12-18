@@ -7,7 +7,7 @@ logging.basicConfig(filename=LOG, level=logging.INFO, format="%(asctime)s %(leve
 
 for service in ["ssh", "nginx", "cron"]:
     try:
-        result = subprocess.run(["systemctl", "is-active", service], capture_output=True, text=True, timeout=10)
+        result = subprocess.run(["/usr/bin/systemctl", "is-active", service], capture_output=True, text=True, timeout=10)
         status = result.stdout.strip() or result.stderr.strip()
         if status == "active":
             print(f"OK: {service} is active")
