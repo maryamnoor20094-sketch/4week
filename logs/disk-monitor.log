@@ -1,0 +1,78 @@
+================================
+ Renusoft Disk Usage Monitor
+================================
+Date: Wed Dec  2 05:09:55 PM PKT 2026
+Threshold: 90%
+
+Checking disk usage...
+
+OK: /sys/firmware/efi/efivars usage is 20%
+OK: / usage is 16%
+OK: /boot/efi usage is 2%
+
+Disk monitoring completed.
+================================
+================================
+ Renusoft Disk Usage Monitor
+================================
+Date: Wed Dec  2 05:09:55 PM PKT 2026
+Threshold: 80%
+
+Checking disk usage...
+
+OK: /sys/firmware/efi/efivars usage is 20%
+OK: / usage is 16%
+OK: /boot/efi usage is 2%
+
+Disk monitoring completed.
+================================
+================================
+ Renusoft Disk Usage Monitor
+================================
+Date: Wed Dec  2 05:09:55 PM PKT 2026
+Threshold: 50%
+
+Checking disk usage...
+
+OK: /sys/firmware/efi/efivars usage is 20%
+OK: / usage is 16%
+OK: /boot/efi usage is 2%
+
+Disk monitoring completed.
+================================
+================================
+ Renusoft Disk Usage Monitor
+================================
+Date: Wed Dec  2 05:09:55 PM PKT 2026
+Threshold: 10%
+
+Checking disk usage...
+
+WARNING: Disk usage is HIGH!
+Filesystem: efivarfs
+Mount Point: /sys/firmware/efi/efivars
+Usage: 20%
+-----------------------------
+WARNING: Disk usage is HIGH!
+Filesystem: /dev/sda3
+Mount Point: /
+Usage: 16%
+-----------------------------
+OK: /boot/efi usage is 2%
+
+Disk monitoring completed.
+================================
+================================
+ Renusoft Disk Usage Monitor
+================================
+Date: Wed Dec  2 05:09:55 PM PKT 2026
+Threshold: 80%
+
+Checking disk usage...
+
+OK: /sys/firmware/efi/efivars usage is 20%
+OK: / usage is 16%
+OK: /boot/efi usage is 2%
+
+Disk monitoring completed.
+================================
